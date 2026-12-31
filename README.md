@@ -1,20 +1,35 @@
-## ❔ Sobre o projeto
+# Happy Web
 
-Uma plataforma para facilitar o encontro de orfanatos por pessoas que querem visita-los.
+Interface web para encontrar orfanatos no mapa e cadastrar novos.
 
-O projeto está em desenvolvimento na [Next Level Week 3](https://nextlevelweek.com/episodios/omnistack/1/edicao/3)
+## Funcionalidades
 
+- Mapa com os orfanatos cadastrados
+- Página com fotos, instruções e horário de visita
+- Cadastro com seleção no mapa e prévia das fotos
 
-## 🛠 Techs
+## Tecnologias
 
-Paulo Henrique Barbosa Santos
+React · TypeScript · React Router · Leaflet · Mapbox · Axios
 
+## Como executar
 
-## ⚙ Instalação e Start
-1. YARN install ou NPM install
-2. YARN start ou NPM start
+Inicie antes a [API](https://github.com/phprograming/happy-api).
 
+```bash
+git clone https://github.com/phprograming/happy-web.git
+cd happy-web
+yarn
+cp .env.example .env      # informe o token do Mapbox
+yarn start
+```
 
-## 📜 License
+Use `REACT_APP_API_URL` se a API não estiver em `http://localhost:3333`.
 
-O projeto está sobre a licença [MIT](./LICENSE) 
+O projeto usa `react-scripts` 3. Em Node.js 17 ou superior, defina `NODE_OPTIONS=--openssl-legacy-provider`.
+
+## Sobre
+
+Projeto de estudo feito a partir da Next Level Week 3 da Rocketseat.
+
+Desenvolvido por **Paulo Henrique Barbosa Santos** · [LinkedIn](https://www.linkedin.com/in/paulo-henrique-barbosa/) · [GitHub](https://github.com/phprograming)
