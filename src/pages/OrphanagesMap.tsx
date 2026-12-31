@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { useHistory } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { useNavigate } from "react-router";
+import { Link } from "react-router";
 import { FiPlus, FiArrowRight } from "react-icons/fi";
-import { Map, TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, Marker, Popup } from 'react-leaflet';
 
 import { FiArrowLeft } from "react-icons/fi";
 
 import "../styles/pages/orphanages-map.css";
 
 import mapMakerImg from "../images/map-marker.svg";
+import MapTiles from "../components/MapTiles";
 import mapIcon from "../utils/mapIcon";
 import api from "../services/api";
 
@@ -19,9 +20,9 @@ interface Orphanage {
   longitude: number;
 }
 
-const OrphanagesMap: React.FC = () => {
+const OrphanagesMap = () => {
   const [orphanages, setOrphanages] = useState<Orphanage[]>([]);
-  const { goBack } = useHistory();
+  const navigate = useNavigate();
   
   useEffect(() => {
     api.get("/orphanages").then(({ data }) => {
@@ -42,21 +43,18 @@ const OrphanagesMap: React.FC = () => {
         <footer>
           <strong>Muritiba</strong>
           <span>Bahia</span>
-          <button type="button" onClick={goBack}>
+          <button type="button" onClick={() => navigate(-1)}>
             <FiArrowLeft size={24} color="#FFF" />
           </button>
         </footer>
       </aside>
 
-      <Map
+      <MapContainer
         center={[-12.623751,-38.9981043]}
         zoom={15}
         style={{ width: "100%", height: "100%" }}
       >
-        {/* <TileLayer url="https://a.tile.openstreetmap.org/{z}/{x}/{y}.png" /> */}
-        <TileLayer
-          url={`https://api.mapbox.com/styles/v1/mapbox/light-v10/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.REACT_APP_MAPBOX_TOKEN}`}
-        />
+        <MapTiles />
 
         {orphanages.map((orphanage) => {
           return (
@@ -79,7 +77,7 @@ const OrphanagesMap: React.FC = () => {
             </Marker>
           );
         })}
-      </Map>
+      </MapContainer>
 
       <Link to="/orphanages/create" className="create-orphanage">
         <FiPlus size="32" color="#fff" />

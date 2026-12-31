@@ -1,17 +1,28 @@
-import React, { useState, FormEvent, ChangeEvent } from "react";
-import { Map, Marker, TileLayer } from "react-leaflet";
-import { useHistory } from "react-router-dom";
-import { LeafletMouseEvent } from "leaflet";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
+import { MapContainer, Marker, useMapEvents } from "react-leaflet";
+import { useNavigate } from "react-router";
+import type { LeafletMouseEvent } from "leaflet";
 import { FiPlus } from "react-icons/fi";
 
 import "../styles/pages/create-orphanage.css";
 
 import Sidebar from "../components/Sidebar";
+import MapTiles from "../components/MapTiles";
 import mapIcon from "../utils/mapIcon";
 import api from "../services/api";
 
+interface MapClickProps {
+  onClick: (event: LeafletMouseEvent) => void;
+}
+
+function MapClick({ onClick }: MapClickProps) {
+  useMapEvents({ click: onClick });
+
+  return null;
+}
+
 export default function CreateOrphanage() {
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const [position, setPosition] = useState({ latitude: 0, longitude: 0 });
   const [name, setName] = useState("");
@@ -42,7 +53,7 @@ export default function CreateOrphanage() {
     setPreviewImages(selectedImagesPreview);
   };
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = async (event: SubmitEvent) => {
     event.preventDefault();
 
     const { latitude, longitude } = position;
@@ -65,7 +76,7 @@ export default function CreateOrphanage() {
 
     alert("Cadastro realizado com sucesso!");
 
-    history.push("/app");
+    navigate("/app");
   };
 
   return (
@@ -77,15 +88,13 @@ export default function CreateOrphanage() {
           <fieldset>
             <legend>Dados</legend>
 
-            <Map
+            <MapContainer
               center={[-12.623751,-38.9981043]}
               style={{ width: "100%", height: 280 }}
               zoom={15}
-              onClick={handleMapClick}
             >
-              <TileLayer
-                url={`https://api.mapbox.com/styles/v1/mapbox/light-v10/tiles/256/{z}/{x}/{y}@2x?access_token=${process.env.REACT_APP_MAPBOX_TOKEN}`}
-              />
+              <MapTiles />
+              <MapClick onClick={handleMapClick} />
 
               {position.latitude !== 0 && (
                 <Marker
@@ -94,7 +103,7 @@ export default function CreateOrphanage() {
                   position={[position.latitude, position.longitude]}
                 />
               )}
-            </Map>
+            </MapContainer>
 
             <div className="input-block">
               <label htmlFor="name">Nome</label>

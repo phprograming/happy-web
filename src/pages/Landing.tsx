@@ -1,13 +1,11 @@
-import React from "react";
-
 import { FiArrowRight } from "react-icons/fi";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 import "../styles/pages/landing.css";
 
 import logoImg from "../images/logo.svg";
 
-const Landing: React.FC = () => {
+const Landing = () => {
   return (
     <div id="page-landing">
       <div className="content-wrapper">

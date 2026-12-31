@@ -1,22 +1,21 @@
-import React from "react";
-import { BrowserRouter, Switch, Route } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router";
 
 import Landing from "./pages/Landing";
 import OrphanagesMap from "./pages/OrphanagesMap";
 import Orphanage from "./pages/Orphanage";
 import CreateOrphanage from "./pages/CreateOrphanage";
 
-const Routes: React.FC = () => {
+const AppRoutes = () => {
   return (
     <BrowserRouter>
-      <Switch>
-        <Route path="/" exact component={Landing} />
-        <Route path="/app" component={OrphanagesMap} />
-        <Route path="/orphanages/create" component={CreateOrphanage} />
-        <Route path="/orphanages/:id" component={Orphanage} />
-      </Switch>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/app" element={<OrphanagesMap />} />
+        <Route path="/orphanages/create" element={<CreateOrphanage />} />
+        <Route path="/orphanages/:id" element={<Orphanage />} />
+      </Routes>
     </BrowserRouter>
   );
 };
 
-export default Routes;
+export default AppRoutes;
